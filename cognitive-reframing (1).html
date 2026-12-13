@@ -1,52 +1,109 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cognitive Reframing | Nuke</title><style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#191919;color:#ededed;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:900px;margin:auto;min-height:220px;padding:20px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}h1{font-size:12px;letter-spacing:2px;color:#df7777;margin:0}#category{font-size:11px;letter-spacing:1.5px;color:#a9a9a9}#question{font-size:clamp(18px,3vw,25px);font-weight:500;line-height:1.45;margin:0;min-height:76px;display:grid;place-items:center;max-width:780px}button{background:#252525;color:#ddd;border:1px solid #454545;border-radius:7px;padding:8px 15px;font:inherit;font-size:12px;cursor:pointer}button:hover{background:#353535}button:focus-visible{outline:2px solid #df7777;outline-offset:3px}footer{font-size:10px;letter-spacing:1.3px;color:#999}</style></head><body><main><h1>ALL THE INCONVENIENCE<br> SHITHOLE → HAPPY PLACE </h1><div id="category"></div><p id="question" aria-live="polite"></p><button id="next" type="button">↻ Next question</button><footer></footer></main><script>
-const ROTATION_MINUTES = 30;
-const questions = [
-['INCONVENIENCE','What discomfort am I avoiding right now, and what will avoiding it cost me in the future?'],
-['INCONVENIENCE','Can I accept ten minutes of discomfort in exchange for progress towards my goal?'],
-['INCONVENIENCE','Is this task genuinely beyond my ability, or simply uncomfortable to begin?'],
-['INCONVENIENCE','What would make this difficult task manageable without abandoning it?'],
-['INCONVENIENCE','Am I choosing immediate comfort over something I genuinely value?'],
-['INCONVENIENCE','What inconvenience today could reduce my difficulties in the future?'],
-['FUTURE SELF','Imagine yourself working as an ASO. What would that version of you do in the next ten minutes?'],
-['FUTURE SELF','What would my future self thank me for doing today?'],
-['FUTURE SELF','Imagine seeing your name on the final selection list. What action today would help make that possible?'],
-['FUTURE SELF','What does an ordinary day in my desired future look like, and how can I move towards it today?'],
-['FUTURE SELF','What habits would I want to have developed by the time I become an officer?'],
-['FUTURE SELF','If I repeat my current behaviour for six months, where might it take me?'],
-['MPSC','Which action right now would most improve my chances of clearing MPSC Combine Group B?'],
-['MPSC','Can I answer a previous-year question using what I just studied?'],
-['MPSC','Am I studying to finish pages or to remember and apply information in the exam?'],
-['MPSC','Which weak topic deserves my attention rather than another comfortable revision?'],
-['MPSC','What measurable output should this study session produce?'],
-['MPSC','How could this concept help me understand the work of a government officer?'],
-['MPSC','What mistake from my last mock test can I prevent today?'],
-['FOCUS','Can I explain the paragraph I just read without looking at the book?'],
-['FOCUS','What question am I trying to answer through this page?'],
-['FOCUS','Where has my attention gone, and what is the next useful action?'],
-['FOCUS','Can I return to just one sentence without judging myself for getting distracted?'],
-['FOCUS','Do I need a short recovery break, or can I restart with a smaller task?'],
-['FOCUS','What can I remove from my immediate environment to make focusing easier?'],
-['PURPOSE','Who or what am I doing this for? How does this session contribute to that purpose?'],
-['PURPOSE','What would greater financial independence and career stability mean to me?'],
-['PURPOSE','How could I use what I am learning in real life within the next month?'],
-['PURPOSE','What will I do if not study? Do I have anyother thing?'],
-['PURPOSE','From all the inconvienice with all the problem in the work, therefore by studying i m getting out of this shithole.'],
-['ACTION','What is the smallest meaningful action I can take in the next five minutes?'],
-['ACTION','What exactly will I complete before my next break?'],
-['ACTION','Can I make this task more specific instead of waiting for motivation?'],
-['ACTION','What did I learn from my previous attempt that can improve this one?'],
-['ACTION','Am I setting a challenge based on my actual capacity or an imaginary ideal?'],
-['REFRAMING','Can I treat this difficult topic as an opportunity to improve rather than something to escape?'],
-['REFRAMING','Does struggling with this concept mean I cannot learn it, or that I need another approach?'],
-['REFRAMING','Can I make useful progress today without needing a perfect study session?'],
-['REFRAMING','What would I advise a friend facing this exact difficulty?'],
-['REFRAMING','What evidence do I have that my current difficulty is permanent?'],
-['REFRAMING','Can I acknowledge this feeling without letting it decide my next action?']
-];
-let deck=[],last=-1,deadline=0,timer;
-function refill(){deck=questions.map((_,i)=>i);for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}if(deck.length>1&&deck[deck.length-1]===last){[deck[0],deck[deck.length-1]]=[deck[deck.length-1],deck[0]];}}
-function next(){if(!deck.length)refill();last=deck.pop();document.getElementById('category').textContent=questions[last][0];document.getElementById('question').textContent=questions[last][1];deadline=Date.now()+ROTATION_MINUTES*60000;clearTimeout(timer);timer=setTimeout(next,ROTATION_MINUTES*60000);}
-document.getElementById('next').addEventListener('click',next);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()>=deadline)next();});window.addEventListener('pageshow',()=>{if(Date.now()>=deadline)next();});next();
-</script></body></html>
+
+['REFRAMING','Can I acknowledge this feeling without letting it decide my next action?'],
+
+// REALITY CHECK
+
+['REALITY CHECK','Am I actually studying, or am I just spending time in the library?'],
+
+['REALITY CHECK','If I continue living exactly as I lived today, where will I be in three years?'],
+
+['REALITY CHECK','Is my current behaviour consistent with the life I claim to want?'],
+
+['REALITY CHECK','How many more times am I willing to postpone my own future?'],
+
+['REALITY CHECK','Am I working towards my dream or merely enjoying the thought of achieving it?'],
+
+['REALITY CHECK','If my actions were the only evidence of my ambition, would anyone believe I wanted to become an ASO?'],
+
+
+// ALL THE INCONVENIENCE AND AFTER
+
+['INCONVENIENCE','Which inconvenience would I rather face: studying with discomfort today or living with limited choices tomorrow?'],
+
+['INCONVENIENCE','What is the cost of avoiding this uncomfortable task?'],
+
+['INCONVENIENCE','Why am I expecting the journey to be comfortable when the destination is so important to me?'],
+
+['INCONVENIENCE','Can I tolerate 30 minutes of discomfort for a future that could change decades of my life?'],
+
+['INCONVENIENCE','Am I sacrificing my future comfort for my present comfort?'],
+
+['INCONVENIENCE','What lies on the other side of the inconvenience I am avoiding right now?'],
+
+
+// FAMILY AND PERSONAL RESPONSIBILITY
+
+['PERSONAL PURPOSE','What would financial independence allow me to do for my mother?'],
+
+['PERSONAL PURPOSE','What kind of life do I want to provide for myself and my family?'],
+
+['PERSONAL PURPOSE','What would it feel like to give my mother the news that I have cleared the examination?'],
+
+['PERSONAL PURPOSE','What responsibilities do I want to be capable of handling five years from now?'],
+
+['PERSONAL PURPOSE','What can I do today to give my future family more security and freedom?'],
+
+
+// FUTURE SELF
+
+['FUTURE SELF','Imagine walking into Mantralaya as an ASO. What would that version of me ask me to do right now?'],
+
+['FUTURE SELF','If my successful future self could watch me for the next 30 minutes, what would he want to see?'],
+
+['FUTURE SELF','What would the day of my final selection feel like?'],
+
+['FUTURE SELF','What habits would the person I want to become refuse to negotiate on?'],
+
+['FUTURE SELF','What decision can I make right now that my future self will thank me for?'],
+
+['FUTURE SELF','Am I becoming the person I admire, or merely imagining being him?'],
+
+
+// DAYDREAMING
+
+['DAYDREAMING','Why am I escaping into an imaginary life when I have the opportunity to build a real one?'],
+
+['DAYDREAMING','Is this thought helping me create my future, or distracting me from creating it?'],
+
+['DAYDREAMING','What emotional reward am I seeking through this daydream?'],
+
+['DAYDREAMING','Can I convert this fantasy into one concrete action right now?'],
+
+['DAYDREAMING','What is the smallest meaningful task I can complete in the next five minutes?'],
+
+['DAYDREAMING','What would happen if I redirected all this mental energy towards understanding the page in front of me?'],
+
+
+// WHEN STUDYING FEELS BORING
+
+['STUDY REFRAMING','How does mastering this topic increase my probability of selection?'],
+
+['STUDY REFRAMING','Can I turn this boring paragraph into a question that challenges my brain?'],
+
+['STUDY REFRAMING','What would an examiner ask from this page?'],
+
+['STUDY REFRAMING','Can I explain this concept without looking at the book?'],
+
+['STUDY REFRAMING','Do I need to enjoy this task, or simply understand and complete it?'],
+
+['STUDY REFRAMING','How can I make the next ten minutes intellectually challenging?'],
+
+
+// WHEN I FEEL LIKE GIVING UP
+
+['RESET','Am I genuinely exhausted, or am I avoiding the discomfort of starting again?'],
+
+['RESET','Do I need recovery, a different study method or another focused attempt?'],
+
+['RESET','Can I still make today meaningful, regardless of how the morning went?'],
+
+['RESET','Why should one unproductive hour determine the remaining hours of my day?'],
+
+['RESET','What is still within my control?'],
+
+['RESET','What is the best possible use of the next 30 minutes?'],
+
+
+// IMMEDIATE ACTION
+
+['ACTION','What am I willing to do right now to turn my imagined future into reality?']
