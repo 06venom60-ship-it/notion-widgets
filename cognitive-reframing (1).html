@@ -73,85 +73,45 @@ const questions = [
 ['ACTION','What am I willing to do right now to turn my imagined future into reality?']
 ];
 
-const STORAGE_KEY = "nuke_reframing_v3";
-const INTERVAL = ROTATION_MINUTES * 60000;
-
+const KEY = "nuke_questions_v4";
 let seen = [];
 let last = -1;
-let deadline = 0;
 let timer;
 
-function loadHistory() {
-    try {
-        const saved = JSON.parse(
-            localStorage.getItem(STORAGE_KEY) || "null"
+try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (saved && Array.isArray(saved.seen)) {
+        seen = saved.seen.filter(i =>
+            Number.isInteger(i) &&
+            i >= 0 && i < questions.length
         );
+        last = saved.last;
+    }
+} catch (error) {
+    seen = [];
+}
 
-        if (saved && saved.total === questions.length) {
-            seen = [...new Set(saved.seen || [])]
-                .filter(i => Number.isInteger(i)
-                    && i >= 0 && i < questions.length);
+function nextQuestion() {
+    let available = [];
 
-            last = Number.isInteger(saved.last)
-                && saved.last >= 0
-                && saved.last < questions.length
-                ? saved.last : -1;
+    for (let i = 0; i < questions.length; i++) {
+        if (!seen.includes(i)) {
+            available.push(i);
         }
-    } catch (e) {
-        // Continue if storage is unavailable.
     }
-}
-
-function saveHistory() {
-    try {
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify({
-                seen,
-                last,
-                total: questions.length
-            })
-        );
-    } catch (e) {
-        // Continue with temporary history.
-    }
-}
-
-function randomIndex(length) {
-    if (window.crypto && window.crypto.getRandomValues) {
-        const buffer = new Uint32Array(1);
-        const limit = Math.floor(4294967296 / length) * length;
-
-        do {
-            window.crypto.getRandomValues(buffer);
-        } while (buffer[0] >= limit);
-
-        return buffer[0] % length;
-    }
-
-    return Math.floor(Math.random() * length);
-}
-
-function next() {
-    loadHistory();
-
-    let available = questions
-        .map((_, i) => i)
-        .filter(i => !seen.includes(i));
 
     if (available.length === 0) {
         seen = [];
-
-        available = questions
-            .map((_, i) => i)
-            .filter(i => i !== last);
+        available = questions.map((q, i) => i);
     }
 
-    if (available.length === 0) {
-        available = [0];
+    if (available.length > 1) {
+        available = available.filter(i => i !== last);
     }
 
-    const index = available[randomIndex(available.length)];
+    const index = available[
+        Math.floor(Math.random() * available.length)
+    ];
 
     last = index;
     seen.push(index);
@@ -162,30 +122,25 @@ function next() {
     document.getElementById("question").textContent =
         questions[index][1];
 
-    saveHistory();
-
-    deadline = Date.now() + INTERVAL;
+    try {
+        localStorage.setItem(KEY, JSON.stringify({
+            seen: seen,
+            last: last
+        }));
+    } catch (error) {
+        // Continue even if storage is blocked.
+    }
 
     clearTimeout(timer);
-    timer = setTimeout(next, INTERVAL);
+    timer = setTimeout(
+        nextQuestion,
+        ROTATION_MINUTES * 60000
+    );
 }
 
-document.getElementById("next")
-    .addEventListener("click", next);
+document.getElementById("next").onclick = nextQuestion;
 
-document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && Date.now() >= deadline) {
-        next();
-    }
-});
-
-window.addEventListener("pageshow", () => {
-    if (Date.now() >= deadline) {
-        next();
-    }
-});
-
-next();
+nextQuestion();
 </script>
 </body>
 </html>
